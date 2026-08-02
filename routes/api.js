@@ -46,9 +46,19 @@ router.post('/submit', async (req, res) => {
       lng,
     });
 
-    // Fire off both emails, but don't block the response if email fails
-    sendSubmissionReceived(submission).catch((e) => console.error('Email to submitter failed:', e.message));
-    sendAdminNewSubmissionAlert(submission).catch((e) => console.error('Email to admin failed:', e.message));
+    // Await the emails so Vercel doesn't freeze/kill the serverless function
+    // before nodemailer finishes sending (fire-and-forget breaks on Vercel).
+    try {
+      await sendSubmissionReceived(submission);
+    } catch (e) {
+      console.error('Email to submitter failed:', e.message);
+    }
+
+    try {
+      await sendAdminNewSubmissionAlert(submission);
+    } catch (e) {
+      console.error('Email to admin failed:', e.message);
+    }
 
     res.status(201).json({ message: 'Submitted!', submission });
   } catch (err) {
@@ -104,7 +114,11 @@ router.patch('/admin/submissions/:id', requireAdmin, async (req, res) => {
     }
 
     // Notify the person who submitted
-    sendDecisionEmail(submission).catch((e) => console.error('Decision email failed:', e.message));
+    try {
+      await sendDecisionEmail(submission);
+    } catch (e) {
+      console.error('Decision email failed:', e.message);
+    }
 
     res.json(submission);
   } catch (err) {
