@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Can you hangout with me?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;1,500&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- STEP 1: Ask -->
+<div class="card" id="card1">
+  <div class="emoji">👋</div>
+  <h1>Can you <span>hang out</span> with me?</h1>
+  <p class="sub">Ano tara? tara na, minsan lang to </p>
+
+  <div class="buttons">
+    <button id="yesBtn" class="yes-size">Yes!</button>
+    <button id="noBtn">No</button>
+  </div>
+
+  <div id="result"></div>
+</div>
+
+<!-- STEP 2: Plan the hangout -->
+<div class="card2" id="card2">
+  <div class="emoji">🗓️</div>
+  <h2>Mag set kana para matuloy na!</h2>
+  <p class="sub2">Fill in the details and I'll be there.</p>
+
+  <div class="field">
+    <label for="nameInput">Your Name</label>
+    <input type="text" id="nameInput" placeholder="Enter your name" />
+  </div>
+
+  <div class="field">
+    <label for="emailInput">Your Gmail</label>
+    <input type="email" id="emailInput" placeholder="yourname@gmail.com" />
+  </div>
+
+  <div class="field">
+    <label for="dateInput">Date</label>
+    <input type="date" id="dateInput" />
+  </div>
+
+  <div class="field">
+    <label for="timeInput">Time</label>
+    <input type="time" id="timeInput" />
+  </div>
+
+  <div class="field">
+    <label for="activityInput">What do you want to do?</label>
+    <select id="activityInput">
+      <option value="">Choose an activity</option>
+      <option value="Coffee / Café">☕ Coffee / Café</option>
+      <option value="Movie">🎬 Movie</option>
+      <option value="Food trip">🍜 Food trip</option>
+      <option value="Mall / Walk around">🛍️ Mall / Walk around</option>
+      <option value="Park / Outdoor">🌳 Park / Outdoor</option>
+      <option value="Something else">✨ Something else</option>
+    </select>
+  </div>
+
+  <div class="field autocomplete-field">
+    <label for="placeInput">Place / Notes (optional)</label>
+    <input type="text" id="placeInput" placeholder="e.g. SM North, UP Town Center..." autocomplete="off" />
+    <div id="placeSuggestions" class="suggestions"></div>
+  </div>
+
+  <div class="field">
+    <label>Pick a spot on the map</label>
+    <div id="map"></div>
+    <p class="map-hint" id="mapHint">Tap anywhere on the map to drop a pin</p>
+  </div>
+
+  <div class="form-error" id="formError">Please fill in all required fields 💛</div>
+
+  <button id="confirmBtn">Send Invite</button>
+</div>
+
+<!-- STEP 3: Confirmation -->
+<div class="card3" id="card3">
+  <div class="summary-emoji">🎉</div>
+  <h2>Sent!</h2>
+  <p class="sub2">Here's what you submitted. Check your Gmail — you'll get an update once it's accepted or declined.</p>
+
+  <div class="summary-box">
+    <div class="summary-row"><span class="label">Name</span><span class="value" id="sumName">-</span></div>
+    <div class="summary-row"><span class="label">Email</span><span class="value" id="sumEmail">-</span></div>
+    <div class="summary-row"><span class="label">Date</span><span class="value" id="sumDate">-</span></div>
+    <div class="summary-row"><span class="label">Time</span><span class="value" id="sumTime">-</span></div>
+    <div class="summary-row"><span class="label">Activity</span><span class="value" id="sumActivity">-</span></div>
+    <div class="summary-row"><span class="label">Place</span><span class="value" id="sumPlace">-</span></div>
+  </div>
+
+  <button id="backBtn" class="back-btn">← Send another one</button>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>

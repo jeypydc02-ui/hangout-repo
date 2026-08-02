@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Fraunces:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+<!-- LOGIN -->
+<div class="login-wrap" id="loginWrap">
+  <div class="login-card">
+    <h1>Admin Login</h1>
+    <p class="sub">Sign in to manage hangout requests</p>
+    <div class="field">
+      <label>Admin Email</label>
+      <input type="email" id="loginEmail" placeholder="admin@gmail.com" />
+    </div>
+    <div class="field">
+      <label>Password</label>
+      <input type="password" id="loginPassword" placeholder="••••••••" />
+    </div>
+    <div class="error" id="loginError"></div>
+    <button id="loginBtn">Log In</button>
+  </div>
+</div>
+
+<!-- DASHBOARD -->
+<div class="dashboard" id="dashboard" style="display:none;">
+  <header class="topbar">
+    <h1>Hangout Requests</h1>
+    <button id="logoutBtn" class="logout-btn">Log Out</button>
+  </header>
+
+  <div class="stats" id="stats"></div>
+
+  <div class="table-wrap">
+    <table id="submissionsTable">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Date</th>
+          <th>Time</th>
+          <th>Activity</th>
+          <th>Place</th>
+          <th>Status</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody id="submissionsBody"></tbody>
+    </table>
+    <p id="emptyState" class="empty-state" style="display:none;">No submissions yet.</p>
+  </div>
+</div>
+
+<!-- RESPONSE MODAL -->
+<div class="modal-overlay" id="modalOverlay" style="display:none;">
+  <div class="modal">
+    <h3 id="modalTitle">Accept Request</h3>
+    <p class="modal-sub" id="modalSub"></p>
+    <textarea id="modalMessage" placeholder="Write a short message (optional)..."></textarea>
+    <div class="modal-actions">
+      <button id="modalCancel" class="btn-secondary">Cancel</button>
+      <button id="modalConfirm" class="btn-primary">Send</button>
+    </div>
+  </div>
+</div>
+
+<!-- VIEW DETAILS MODAL -->
+<div class="modal-overlay" id="viewOverlay" style="display:none;">
+  <div class="modal modal-wide">
+    <h3>Request Details</h3>
+    <div class="view-grid">
+      <div><span class="view-label">Name</span><span class="view-value" id="viewName">-</span></div>
+      <div><span class="view-label">Email</span><span class="view-value" id="viewEmail">-</span></div>
+      <div><span class="view-label">Date</span><span class="view-value" id="viewDate">-</span></div>
+      <div><span class="view-label">Time</span><span class="view-value" id="viewTime">-</span></div>
+      <div><span class="view-label">Activity</span><span class="view-value" id="viewActivity">-</span></div>
+      <div><span class="view-label">Place</span><span class="view-value" id="viewPlace">-</span></div>
+      <div><span class="view-label">Status</span><span class="view-value" id="viewStatus">-</span></div>
+    </div>
+
+    <div id="viewMessageBlock" style="display:none;">
+      <span class="view-label">Your message to them</span>
+      <p class="view-message" id="viewMessage"></p>
+    </div>
+
+    <span class="view-label">Chosen location</span>
+    <div id="viewMap"></div>
+    <p class="map-hint" id="viewMapHint">No location pin was dropped for this request.</p>
+
+    <div class="modal-actions">
+      <button id="viewClose" class="btn-secondary">Close</button>
+    </div>
+  </div>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>
