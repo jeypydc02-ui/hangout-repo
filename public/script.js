@@ -27,7 +27,29 @@ function moveNoButton() {
   noBtn.style.left = randX + 'px';
   noBtn.style.top = randY + 'px';
 
-  const dodgeMessages = ["Tara na", "Ayaw mo tlga?", "Dali na ", "Payag kana, payag na nga ako", "Plsss", "Sge na plss", "Pindutin mo na yung green na malaki sa kaliwa"];
+  const dodgeMessages = [
+  "Tara na",
+  "Ayaw mo tlga?",
+  "Dali na ",
+  "Payag kana, payag na nga ako",
+  "Plsss",
+  "Sge na plss",
+  "Pindutin mo na yung green, Animal ka",
+  "Bastusan tlga oh",
+  "Ang tigas mo naman eh",
+  "Isang beses lang naman e",
+  "Di ka pa ba napapagod?",
+  "Sayang oras mo dyan sa No",
+  "Pindutin mo na yang yes hindut ka",
+  "Ilang beses mo pa ba pipilitin?",
+  "Baka magsisi ka pa dyan",
+  "Grabe ka, ang harsh mo",
+  "Wag ka na mag-drama",
+  "Sige, susuko na ako... joke lang, pindutin mo na",
+  "Napagod na yung No, sumuko na siya",
+  "Pindutin mona ung green ba",
+
+];
   if (dodgeCount <= dodgeMessages.length) {
     result.textContent = dodgeMessages[dodgeCount - 1];
     result.classList.add('show');
